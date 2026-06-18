@@ -1,0 +1,29 @@
+import { type Locator, type Page } from '@playwright/test';
+
+export class Loginpage {
+  readonly page: Page;
+  readonly userName: Locator;
+  readonly password: Locator;
+  readonly loginButton: Locator;
+  readonly inputusername: Locator;
+  readonly password2: Locator;
+  readonly chkboxone: Locator;
+  readonly chkboxtwo: Locator;
+  readonly buttonSignIn: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.userName = page.locator("#user-name").or(page.getByTestId("username")).or(page.getByRole("textbox", { name: "Username" }));
+    this.password = page.locator("#password").or(page.getByTestId("password")).or(page.getByRole("textbox", { name: "Password" }));
+    this.loginButton = page.locator("#login-button").or(page.getByTestId("login-button")).or(page.getByRole("button", { name: "Login" }));
+    this.inputusername = page.locator("#inputUsername").or(page.getByRole("textbox", { name: "Username" })).or(page.getByPlaceholder("Username"));
+    this.password2 = page.locator(`//input[@placeholder='Password']`);
+    this.chkboxone = page.locator("#chkboxOne").or(page.locator("[name=\"chkboxOne\"]")).or(page.getByLabel("Remember my username"));
+    this.chkboxtwo = page.locator("#chkboxTwo").or(page.locator("[name=\"chkboxTwo\"]")).or(page.getByLabel("I agree to the terms and privacy policy."));
+    this.buttonSignIn = page.getByRole("button", { name: "Sign In" }).or(page.getByText("Sign In"));
+  }
+
+  async goto() {
+    await this.page.goto("https://rahulshettyacademy.com/locatorspractice/");
+  }
+}
