@@ -50,7 +50,22 @@ export const options = {
     thresholds: selectedConfig.thresholds,
 };
 
-export default function () {
+export function setup() {
+
+    const apiCheck = http.get(`${BASE_URL}`);
+    if(apiCheck.status === 0){
+        console.error(`API is not reachable. Status: ${apiCheck.status}`);
+        throw new Error('API is not reachable');
+    }
+
+    const testConfig = {
+        testStartTime: new Date().toISOString(),
+    }
+
+    return testConfig;
+}
+
+export default function (data) {
     let USERNAME = `pooja_${randomString(7)}1`;
     let authToken = null; // Initialize authToken variable
     let orderCreated = false; // Flag to track order creation success
@@ -201,5 +216,9 @@ export default function () {
     });
 
 
+
+}
+
+export function teardown(data) {
 
 }
